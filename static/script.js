@@ -14,20 +14,27 @@ function renderWorkoutDetail(workout) {
 
     // Loop through every exercise in the workout
     workout.exercises.forEach(exercise => {
-        // Create a wrapper div for this exercise and its sets 
+        // Create a wrapper div for exercise and its sets
         const exSection = document.createElement("div");
+        
+        // Row wrapping the exercise header and its delete button
+        // So they can sit on the same line
+        const exHeaderRow = document.createElement("div");
+        exHeaderRow.className = "exercise-header";
 
-        // Exercise header (placehold using library_id for now; Will change to real name later)
+        // Exercise name header
         const exHeader = document.createElement("h3");
         exHeader.textContent = exercise.name;
-        exSection.appendChild(exHeader);
+        exHeaderRow.appendChild(exHeader);
 
         // Delete button for the exercise
         const deleteExBtn = document.createElement("button");
-        deleteExBtn.textContent = "Delete Exercise";
+        deleteExBtn.textContent = "Delete";
         deleteExBtn.className = "delete-btn";
-        deleteExBtn.style.marginLeft = "10px";
-        exSection.appendChild(deleteExBtn);
+        exHeaderRow.appendChild(deleteExBtn);
+
+        // Attach the row to the exercise section
+        exSection.appendChild(exHeaderRow);
 
         deleteExBtn.addEventListener("click", () => {
             const sure = confirm(`Delete "${exercise.name}" and all its sets?`);
