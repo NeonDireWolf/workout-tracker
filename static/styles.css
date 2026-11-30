@@ -46,3 +46,18 @@ button {
     justify-content: space-between;
     align-items: center;
 }
+
+.secondary-btn {
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+    width: auto;
+}
+
+.exercise-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #333;
+}

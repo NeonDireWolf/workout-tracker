@@ -16,7 +16,8 @@ function renderWorkoutDetail(workout) {
     workout.exercises.forEach(exercise => {
         // Create a wrapper div for exercise and its sets
         const exSection = document.createElement("div");
-        
+        exSection.className = "exercise-section";
+
         // Row wrapping the exercise header and its delete button
         // So they can sit on the same line
         const exHeaderRow = document.createElement("div");
@@ -99,6 +100,7 @@ function renderWorkoutDetail(workout) {
         // Button to show the add set form
         const addSetButton = document.createElement("button");
         addSetButton.textContent = "Add Set";
+        addSetButton.className = "secondary-btn";
         exSection.appendChild(addSetButton);
 
         // Form that's hidden until clicked
