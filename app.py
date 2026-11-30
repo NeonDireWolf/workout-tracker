@@ -1,5 +1,14 @@
 from flask import Flask, jsonify, request, render_template
-from database import get_connection
+from database import get_connection, create_tables, seed_library
+
+# Starts the database on startup
+create_tables()
+
+# Seed the exercise library if it's empty
+with get_connection() as conn:
+    count = conn.execute("SELECT COUNT(*) FROM exercise_library").fetchone()[0]
+    if count == 0:
+        seed_library()
 
 app = Flask(__name__)
 
