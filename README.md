@@ -14,6 +14,17 @@ Note: hosted on Render's free tier. First request after 15 minutes of inactivity
 - Delete workouts, exercises, or individual sets with cascade cleanup
 - Fully functional REST API (GET, POST, DELETE)
 
+## Screenshots
+
+![Workout list and create form](screenshots/home.png)
+*Home view with recent workouts and the create form.*
+
+![Workout detail view](screenshots/workout-detail.png)
+*Workout detail with multiple exercises and sets, each deletable.*
+
+![Exercise search](screenshots/exercise-search.png)
+*Searching the 870+ exercise library when adding an exercise to a workout.*
+
 ## Tech Stack
 
 - **Backend:** Python 3.13, Flask, SQLite
