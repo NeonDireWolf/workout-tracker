@@ -1,5 +1,7 @@
 # Workout Tracker
 
+[![Tests](https://github.com/NeonDireWolf/workout-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/NeonDireWolf/workout-tracker/actions/workflows/tests.yml)
+
 A Flask-based workout tracker with a searchable library of 870+ exercises and full REST API. Logs sessions, tracks sets with weight, reps, and optional RPE, and persists everything in SQLite.
 
 **Live demo:** https://workout-tracker-si05.onrender.com/
