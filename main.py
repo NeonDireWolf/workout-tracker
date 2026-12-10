@@ -211,22 +211,17 @@ class Workout:
     
     
     
-
-workout = Workout("2026-11-09")
-
-bench_exercise = Exercise(library_id=49, notes="felt good today")
-bench_exercise.add_set(Set(185, 8, 7))
-bench_exercise.add_set(Set(185, 8, 8))
-bench_exercise.add_set(Set(185, 7, 9))
-
-workout.add_exercise(bench_exercise)
-
-workout.save()
-
-print(f"Saved workout {workout.id} with exercise {bench_exercise.id}")
-print(f"Set ids: {[s.id for s in bench_exercise.sets]}")
-print(workout)
-
-loaded = Workout.load(4)
-print("---- Loaded from DB ----")
-print(loaded)
+if __name__ == "__main__":
+    workout = Workout("2026-11-09")
+    bench_exercise = Exercise(library_id=49, notes="felt good today")
+    bench_exercise.add_set(Set(185, 8, 7))
+    bench_exercise.add_set(Set(185, 8, 8))
+    bench_exercise.add_set(Set(185, 7, 9))
+    workout.add_exercise(bench_exercise)
+    workout.save()
+    print(f"Saved workout {workout.id} with exercise {bench_exercise.id}")
+    print(f"Set ids: {[s.id for s in bench_exercise.sets]}")
+    print(workout)
+    loaded = Workout.load(4)
+    print("---- Loaded from DB ----")
+    print(loaded)
