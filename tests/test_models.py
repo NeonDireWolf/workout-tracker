@@ -1,6 +1,8 @@
 # Tests for the classes in main.py
 
 from main import Set
+from main import Exercise
+from main import Workout 
 
 def test_set_volume():
     # Create a set at 135 lbs for 10 reps at RPE 7
@@ -16,3 +18,27 @@ def test_set_estimate_1rm():
     # One rep max is Epley formula
     # weight * (1 + reps / 30)
     assert s.estimate_1rm() == 300
+
+def test_workout_total_volume():
+    # Our workout will have 2 exercises within it. Both exercises will have 2 sets within it.
+    # Weight will be 100. Reps will be 10 across all sets.
+    workout = Workout("2026-12-10")
+
+    e1 = Exercise(library_id=1, notes=None)
+    e2 = Exercise(library_id=2, notes=None)
+
+    e1.add_set(Set(100, 10, 5))
+    e1.add_set(Set(100, 10, 5))
+    e2.add_set(Set(100, 10, 5))
+    e2.add_set(Set(100, 10, 5))
+
+    workout.add_exercise(e1)
+    workout.add_exercise(e2)
+
+    result = workout.total_volume()
+    assert result == 4000
+
+
+    
+    
+

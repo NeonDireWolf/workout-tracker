@@ -113,7 +113,6 @@ class Workout:
     def total_volume(self):
         total = 0
         for exercise in self.exercises:
-            total = 0
             for s in exercise.sets:
                 total += s.volume()
         return total
