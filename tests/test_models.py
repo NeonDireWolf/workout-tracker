@@ -38,6 +38,23 @@ def test_workout_total_volume():
     result = workout.total_volume()
     assert result == 4000
 
+def test_exercise_average_rpe():
+    # Test one exercise with 3 sets in it. All have different RPEs.
+    e1 = Exercise(library_id=1, notes=None)
+
+    e1.add_set(Set(225, 10, 10))
+    e1.add_set(Set(225, 8, 8))
+    e1.add_set(Set(225, 6, 6))
+
+    result = e1.average_rpe()
+    assert result == 8 
+
+def test_exercise_average_rpe_empty():
+    # Test exercise if rpe is zero
+    e1 = Exercise(library_id=1, notes=None)
+
+    result = e1.average_rpe()
+    assert result == 0 
 
     
     

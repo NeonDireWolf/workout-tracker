@@ -67,6 +67,12 @@ class Exercise:
         new_set.set_order = len(self.sets) + 1 
         self.sets.append(new_set)
 
+    def average_rpe(self):
+        if not self.sets:
+            return 0
+        rpes = [s.rpe for s in self.sets]
+        return sum(rpes) / len(rpes)
+
     def save(self):
         conn = get_connection()
         cursor = conn.cursor()
